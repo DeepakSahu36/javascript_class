@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    button{
+      padding: 2vw;
+      font-size:2rem;
+      border-radius: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="apple">apple</button>
+  <button id="mango">mango</button>
+  <br><br><br>
+  <button id="show">Show Cart</button>
+  
+</body>
+<script>
+
+  let cart = {
+    items : [],
+    addItem : function(item){
+      this.items.push(item)
+      console.log(`${item} added successfully`)
+    },
+    showcart : function(){
+
+      if(this.items.length === 0){
+        console.log("No Items here plz add Item ")
+      }else{
+         console.log(`All items: ${this.items.join(" ")}`)
+      }
+    
+ 
+    }
+  }
+
+  // document.querySelector("#apple").addEventListener('click',function(e){
+  //    cart.addItem('Apple 🍎')
+  // },false)
+  // document.querySelector("#mango").addEventListener('click',function(e){
+  //  cart.addItem('Mango 🥭')
+  // },false)
+  // document.getElementById('show').addEventListener("click",function(e){
+  //   cart.showcart()
+  // },false)
+
+
+    document.querySelector("#apple").addEventListener('click',cart.addItem.bind(cart,'Apple 🍎'),false);
+    document.querySelector('#mango').addEventListener("click",cart.addItem.bind(cart,'Mango 🥭'),false)
+   
+  document.getElementById('show').addEventListener("click",cart.showcart.bind(cart),false)
+</script>
+</html>

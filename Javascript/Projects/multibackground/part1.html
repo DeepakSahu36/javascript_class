@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multibackground switcher rgb</title>
+</head>
+<body>
+
+  <h1>Start should change the background color every seconds</h1>
+  <button id="start">Start</button>
+    <button id="stop">Stop</button>
+  
+</body>
+<script>
+  
+  //generator random color
+
+ function random(num)
+{
+return  Math.floor(Math.random() * num)
+};
+
+
+let intervalId;
+
+ function startInterval(){
+  if(!intervalId)
+ {
+  intervalId = setInterval(function(){
+ let rndcol = `rgb(${random(255)},${random(255)},${random(255)})`
+
+ console.log(rndcol)
+       document.body.style.backgroundColor = rndcol;
+  },1000)
+ }
+ }
+
+ function stopInterval()
+ {
+
+  clearInterval(intervalId)
+  intervalId = null;
+ }
+
+
+
+   document.getElementById('start').addEventListener('click',startInterval)
+    
+ document.getElementById('stop').addEventListener('click',stopInterval)
+  
+</script>
+</html>

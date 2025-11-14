@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>setTimeout</title>
+</head>
+
+<body>
+  <h1>Chai aur Code</h1>
+  <button id="stop">STOP</button>
+
+</body>
+<script>
+  
+  // setTimeout(function(){
+  //   console.log('hitesh')
+  // },2000)
+
+  // const sayHitesh = function(){
+  //    console.log('hitesh')
+  // }
+
+  // //as a reference callback
+  // setTimeout(sayHitesh,2000);
+
+  const stopMe = setTimeout(function(){
+    document.querySelector('h1').innerText = 'Best Js Series'
+   },2000)
+
+   document.getElementById('stop').addEventListener('click', function(e){
+    clearTimeout(stopMe)
+   },false)
+
+</script>
+</html>

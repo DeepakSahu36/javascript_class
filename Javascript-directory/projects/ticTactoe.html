@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        background-color: rgb(42, 40, 40);
+        color: white;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .tictac {
+        margin: 5% auto;
+        font-size: 2.5rem;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .box {
+        width: 100px;
+        height: 100px;
+        border: 2px solid white;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .winnerClass{
+        background-color: blue;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 id="heading">Tic Tac Toe</h1>
+    <div class="tictac">
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+    </div>
+
+    <button id="sbtn">Play again</button>
+  </body>
+  <script>
+    const tictac = document.querySelector(".tictac");
+    const boxes = document.querySelectorAll(".box");
+    const startButton = document.getElementById('sbtn')
+    // console.log(boxes)
+   let count = 0
+
+    let winningCondition = [
+
+      [0, 1, 2],
+      [3, 4, 5],
+      [6, 7, 8],
+      [0, 3, 6],
+      [1, 4, 7],
+      [2, 5, 8],
+      [0, 4, 8],
+      [2, 4, 6],
+
+    ];
+
+     function gameHandler (event) {
+        // console.log(event.target.className);
+        if (event.target.className !== "tictac") {
+          if (event.target.innerText === "") {
+            event.target.innerText = currentPlayer;
+            count++;
+            winner();
+             if(count === 9){
+              document.querySelector("h1").innerText = `Match Drawed play again 😏`
+             }
+            currentPlayer = currentPlayer === "X" ? "O" : "X";
+          }
+        }
+
+      }
+
+    let currentPlayer = "X";
+    tictac.addEventListener(
+      "click",gameHandler,false
+    );
+
+    function winner() {
+      winningCondition.forEach((item) => {
+        let index0 = item[0];
+        let index1 = item[1];
+        let index2 = item[2];
+     // console.log(index0, index1, index2)
+        let val0 = boxes[index0].innerText;
+        let val1 = boxes[index1].innerText;
+        let val2 = boxes[index2].innerText;
+
+        // console.log(index0, val0, index1, val1, index2, val2);
+        if(val0 !== '' && val1 !== '' && val2 !== ''){
+           if( val0 === val1 && val1 === val2){
+           boxes[index0].classList.add("winnerClass")
+           boxes[index1].classList.add("winnerClass")
+           boxes[index2].classList.add("winnerClass")
+
+
+
+           
+            document.querySelector("h1").innerText = `Winner of the game is : ${val0}😎`
+            tictac.removeEventListener('click',gameHandler,false)
+           }
+           
+        }
+      });
+    }
+
+    startButton.addEventListener('dblclick',function(event){
+      boxes.forEach((item)=>{
+        count = 0
+        currentPlayer = 'X'
+        item.innerText = ''
+        item.classList.remove('winnerClass')
+             document.querySelector("h1").innerText = "Tic Tac Toe"
+               tictac.addEventListener(
+      "click",gameHandler,false
+    );
+      })
+    },false)
+
+
+
+/*
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tic Tac Toe</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        height: 100%;
+        background-color: rgb(35, 32, 32);
+        text-align: center;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .box {
+        background-color: white;
+        border-radius: 5px;
+        color: black;
+        font-size: 2.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+
+      #title {
+        font-size: 1.5rem;
+      }
+
+      .container {
+        width: 300px;
+        height: 300px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+        gap: 5px;
+      }
+
+      #btn {
+        padding: 10px 40px;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: bold;
+      }
+
+      .winnerClass{
+        background-color: green;
+      }
+    </style>
+  </head>
+  <body>
+    <h2 id="title">Tic Tac Toe</h2>
+    <div class="container">
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+      <div class="box"></div>
+    </div>
+    <button id="btn">Play agian</button>
+  </body>
+  <script>
+    const boxes = document.querySelectorAll(".box");
+    let result = document.getElementById("title");
+    const playButton = document.getElementById("btn");
+
+    let winarr = [
+      [0, 1, 2],
+      [3, 4, 5],
+      [6, 7, 8],
+      [0, 3, 6],
+      [1, 4, 7],
+      [2, 5, 8],
+      [0, 4, 8],
+      [6, 4, 2],
+    ];
+
+    //console.log(boxes)
+
+    let player = "X";
+    let counter = 0;
+
+    function eventHandler(event) {
+      if (event.target.innerText === "") {
+        event.target.innerText = player;
+        counter++;
+        if (counter === 9) {
+          result.innerText = "Match drawed , Click to play again";
+        } else {
+          winner();
+          player = player === "X" ? "O" : "X";
+        }
+      }
+    }
+
+    boxes.forEach(function (item) {
+      item.addEventListener("click", eventHandler, false);
+    });
+
+    function winner() {
+      winarr.forEach((winBox) => {
+        //console.log(winBox)\
+
+        let index0 = winBox[0];
+        let index1 = winBox[1];
+        let index2 = winBox[2];
+
+        //  console.log(index0, index1, index2)
+
+        let val0 = boxes[index0].innerText;
+        let val1 = boxes[index1].innerText;
+        let val2 = boxes[index2].innerText;
+
+        // console.log(index0, val0, index1, val1, index2, val2)
+        if (val0 !== "" && val1 !== "" && val2 !== "") {
+          if (val0 === val1 && val1 === val2) {
+            result.innerText = `Winner is : ${val0}`;
+            boxes[index0].classList.add("winnerClass")
+            boxes[index1].classList.add("winnerClass")
+            boxes[index2].classList.add("winnerClass")
+            boxes.forEach((item) => {
+              item.removeEventListener("click", eventHandler, false);
+            });
+          } else {
+          }
+        }
+      });
+    }
+
+    playButton.addEventListener(
+      "click",
+      function (event) {
+        boxes.forEach(function (item) {
+          item.innerText = "";
+          result.innerText = "Tic Tac Toe";
+          item.addEventListener("click", eventHandler, false);
+          item.classList.remove("winnerClass")
+          player = "X";
+          counter = 0;
+        });
+      },
+      false
+    );
+    
+<!-- </script>
+</html>
+
+  <!-- </script>
+</html> -->
+

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Closer</title>
+</head>
+
+<body>
+
+  <button id="org">Orange</button>
+  <button id="gr">Green</button>
+
+</body>
+<script>
+
+
+
+  //  function Outer() {
+  //   let username = 'Hitesh';
+
+  //   function inner1() {
+  //   let secret  = 'my123'
+  //     console.log('inner: ',username);
+  //   }
+
+    
+  //   function inner2() {
+   
+  //     console.log('inner2: ',username);
+  //   }
+
+  //   inner1();
+  //   inner2();
+  // }
+
+  // Outer();
+
+  //closer
+//  let name = 'mozilla';
+//     function makeFun() {
+//       //let name = 'mozilla';
+//     function displayname() {
+
+//       console.log(name);
+//     }
+//    return displayname();
+//   }
+
+//   const myfunc = makeFun();
+//   myfunc();
+
+// document.getElementById('org').onclick = function(){
+//      document.body.style.backgroundColor = 'orange'
+// }
+
+// document.getElementById('gr').onclick = function(){
+//  document.body.style.backgroundColor = 'green'
+// }
+  
+
+  function clickHandler(color){
+   return function () {
+    document.body.style.backgroundColor = `${color}`
+   }
+   
+}
+  
+document.getElementById('org').onclick = clickHandler('orange')
+document.getElementById('gr').onclick = clickHandler('green')
+
+</script>
+
+</html>

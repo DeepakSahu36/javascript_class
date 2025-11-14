@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body style="background-color: black; color: white;">
+
+  <ul></ul>
+  
+</body>
+<script>
+  let container = document.querySelector('ul')
+  //console.log(container)
+
+  let days = ["monday","tuesday","wednesday","thursday","friday","saturday","d","v","monday","tuesday","wednesday","thursday","friday","saturday","d","v"]
+
+const start = performance.now()
+  for(let i=0; i < days.length ; i++ ){
+
+   let li = document.createElement('li')
+   li.innerText = days[i]
+   container.appendChild(li)
+  }
+const end = performance.now()
+console.log(end - start)
+
+
+const start2 = performance.now()
+let fragment = document.createDocumentFragment()
+  for(let i=0; i < days.length ; i++ ){
+
+   let li = document.createElement('li')
+   li.innerText = days[i]
+   fragment.appendChild(li)
+  }
+  container.appendChild(fragment)
+const end2 = performance.now()
+console.log(end2 - start2)
+
+
+
+</script>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+
+<body style="background-color:rgb(25, 24, 24) ;color: white;">
+
+  <ul>
+    <li>javascript</li>
+  </ul>
+
+</body>
+<script>
+
+  function addLanguage(langname) {
+    const parent = document.querySelector('ul')
+    const listItem = document.createElement("li")
+    listItem.innerText = `${langname}`
+    parent.appendChild(listItem)
+
+  }
+
+  addLanguage('cpp')
+  addLanguage("python")
+  addLanguage('typescript')
+
+  function addOptilang(language) {
+    const listItem = document.createElement("li")
+      listItem.appendChild(document.createTextNode(language))
+      document.querySelector('ul').appendChild(listItem)
+  }
+
+  addOptilang("golang")
+
+  // Edit 
+
+ const secondLang =  document.querySelector('li:nth-child(2)')
+
+  //  secondLang.innerHTML = 'mozo'
+
+ const newli =  document.createElement('li')
+ newli.innerText = "jkshd"
+
+   secondLang.replaceWith(newli)
+
+   //edit 
+   const firstlang = document.querySelector('li:first-child')
+   // console.log(firstlang)
+    firstlang.outerHTML = "<li>lamba</li>"
+
+    //remove
+
+    const lastlang = document.querySelector("li:last-child")
+    lastlang.remove()
+
+</script>
+
+</html>

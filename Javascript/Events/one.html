@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Html Events</title>
+</head>
+<body style="background-color: #414141;color: white;">
+
+  <h2>Amazing Image</h2>
+
+  <div>
+    <ul id="images">
+    <li><img src="/bg.jpg" width="200px"  id="photoshop" alt="photoshop">Photoshop</li>
+    <li><img src="/bg.jpg" width="200px" id="japan" alt="">japan</li>
+    <li><img src="/bg.jpg" width="200px" id="river" alt="">river</li>
+    <li><img src="/bg.jpg" width="200px" id="owl" alt="" >owl</li>
+    <li><img src="/bg.jpg" width="200px" id="player" alt="">player</li>
+    <li><a href="https://google.com" id="google" style>Google</a></li>
+    </ul>
+  </div>
+  
+</body>
+
+<script>
+
+  // document.getElementById('owl').onclick = function ()
+  // {
+  //   alert("own clicked")
+  // }
+
+
+  //attachEvent()
+//jQuery - .on
+
+/* best approach */
+
+// document.getElementById('owl').addEventListener('click',function(){
+//   alert("owl clicked again")
+// })
+
+
+//type , timestamp, defaultPrevented, target,tagName toElement, srcElement, currentTarget, parentNode
+//interview perspective -> clientX, clientY, screenX, screenY
+//altkey, ctrlkey, keyCode, shiftKey
+
+/*
+Event Propagation -
+i) event bubbling -> buttom to top
+ii)event capturing  -> top to buttom
+*/
+
+// document.getElementById('images').addEventListener('click',function(e){
+//  console.log('clicked inside the ul')
+// },false)
+
+
+// document.getElementById('owl').addEventListener('click',function(e){
+//  console.log('owl clicked')
+//  //to stop propagation
+//  e.stopPropagation()//e stands for event object
+// },false)
+
+// document.getElementById('google').addEventListener('click',function(e){
+//   e.preventDefault();//to stop redirection
+//   e.stopPropagation();//to stop propagation
+//   console.log('google clicked')
+
+// },false)
+
+//project
+//1.remove an element on click
+
+document.querySelector('#images').addEventListener('click', function(e){
+  // console.log(e.target)//target show event occursed element
+  // console.log(e.target.parentNode);//to get eventr target element parent element
+
+//to remove
+
+// let removeIt = e.target.parentNode
+// removeIt.remove()
+
+//removeIt.parentNode.removeChild(removeIt) //parent to child
+
+/* in the above context if we click on image then it fine but if we click on li then it will remove the parent ul*/
+
+//to check wheather target is image or li(using .tagName )
+
+console.log(e.target.tagName) //it wiull show targetr element tag name
+
+if ( e.target.tagName === 'IMG')
+{
+  console.log(e.target.id)
+  let removeIt = e.target.parentNode
+removeIt.remove()
+}
+
+},false)
+ 
+
+</script>
+</html>

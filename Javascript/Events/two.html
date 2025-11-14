@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Javascript Async Code</title>
+</head> 
+<body>
+  <h1>Chai aur Code</h1>
+  <button id="stop">Stop</button>
+</body>
+<script>
+
+  //works only once after the break point//it is a function that calls an api also
+
+// setTimeout(function(){ 
+//   console.log('hitesh')
+// },2000) -> print hitesh after 2 second
+
+const sayHitesh = function(){
+  console.log("hitesh")
+}
+
+//setTimeout(sayHitesh,2000) //here passing reference of function to do the same thing
+
+
+ const changetext = function(){
+  
+document.querySelector('h1').innerHTML = "best js series"
+ }
+
+// setTimeout(changetext, 2000)
+
+//Now lets clear the setTimeout
+//first we have to take the reference of setTimeout which we want to clear
+
+const changeMe = setTimeout(changetext, 2000)
+
+document.querySelector('#stop').addEventListener('click',function(){
+  clearTimeout(changeMe)//taking reference
+  console.log("STOPED")
+})
+
+</script> 
+
+</html>

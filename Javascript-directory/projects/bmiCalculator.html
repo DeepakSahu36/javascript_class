@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bmi Calculator</title>
+    <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+
+    }
+
+    body {
+      background-color: black;
+      color: white;
+    }
+
+    .container {
+      width: 400px;
+      height: 600px;
+      margin: auto;
+      margin-top: 100px;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      text-align: center;
+    }
+
+
+    p {
+      margin: 15px;
+      font-size: 20px;
+
+    }
+
+    p input {
+      padding: 5px;
+      opacity: 0.6;
+      font-size: 18px;
+      margin-top: 15px;
+      border-radius: 10px;
+
+    }
+
+    button {
+      margin: 20px;
+      margin-bottom: 40px;
+      padding: 8px 30px;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: bold;
+
+    }
+
+    #result {
+      height: 40px;
+      width: 250px;
+      background-color: white;
+      color: black;
+      font-size: 18px;
+      border-radius: 10px;
+      margin: auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #weight-guide {
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>BMI Calculator</h1>
+
+    <form>
+      <p>
+        <label for="height">Height in CM: </label>
+        <input type="text" name="height" id="height" />
+      </p>
+      <p>
+        <label for="weight">Weight in KG: </label>
+        <input type="text" name="weight" id="weight" />
+      </p>
+      <button>Calculator</button>
+      <div id="result"></div>
+      <div id="weight-guide">
+        <h3>BMI weight Guide</h3>
+        <p>Under Weight Guide = Less than 18.6</p>
+        <p>Normal Range = 18.6 and 24.9</p>
+        <p>Overweight = Greater than 24.9</p>
+      </div>
+    </form>
+  </div>
+  
+</body>
+
+<script>
+  const form = document.querySelector('form')
+  form.addEventListener('submit',function(event){
+    event.preventDefault();
+
+ let height = parseInt(document.querySelector('#height').value);
+ let weight = parseInt(document.querySelector('#weight').value);
+
+ let result = document.querySelector('#result')
+
+  if (height === '' || height < 0 || isNaN(height) ){
+    result.innerHTML = `Please give a valid height ${height}`;
+  }else if (weight === '' || weight < 0 || isNaN(weight) ){
+    result.innerHTML = `Please give a valid weight ${weight}`;
+  }else{
+
+   let bmi = (weight / ((height * height) / 10000)).toFixed(2);
+
+   result.innerHTML = `<span>${bmi}</span>`
+  }
+
+  });
+</script>
+</html>

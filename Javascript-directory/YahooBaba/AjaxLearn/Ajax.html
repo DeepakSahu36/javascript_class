@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+
+  <body>
+    <p id="demo">Here we load data</p>
+    <button onclick="loadData()">Click me</button>
+  </body>
+  <script>
+    /*
+  function loadData() {
+    let xhttp = new XMLHttpRequest();
+    xhttp.onreadystatechange = function () {
+      if (this.readyState === 4 && this.status === 200) {
+        // console.log(this.responseText)
+
+        document.getElementById("demo").innerText = this.responseText;
+      }else if(this.readyState === 4 && this.status === 404){
+        document.getElementById("demo").innerText = "404 :file NOT found";
+      }
+    };
+
+    xhttp.open("GET", "./readme.txt", true);
+    xhttp.send();
+  }
+
+  */
+
+    //Example -2
+    let xhr = new XMLHttpRequest();
+
+    xhr.onload = function () {
+      if (xhr.status >= 200 && xhr.status < 300) {
+        // Request successful, process xhr.responseText or xhr.response
+        console.log("Success:", xhr.responseText);
+      } else {
+        // Request failed
+        console.error("Error:", xhr.status, xhr.statusText);
+      }
+    };
+
+    xhr.onerror = function () {
+      // Network error or request couldn't be made
+      console.error("Network error occurred.");
+    };
+
+    /*
+      Get Request
+  ----------------------
+
+  xhr.open('GET', 'https://api.example.com/data', true); // true for asynchronous
+xhr.send(); // No body for GET requests
+
+  */
+
+    /*
+
+  xhr.open('POST', 'https://api.example.com/create', true);
+xhr.setRequestHeader('Content-Type', 'application/json'); // Specify content type
+let postData = { name: 'John Doe', age: 30 };
+xhr.send(JSON.stringify(postData)); // Send data as JSON string
+
+
+  */
+
+  /*
+
+xhr.open('PUT', 'https://api.example.com/update/123', true);
+xhr.setRequestHeader('Content-Type', 'application/json');
+let putData = { name: 'Jane Doe', age: 31 };
+xhr.send(JSON.stringify(putData));
+
+
+*/
+
+
+/*
+
+xhr.open('DELETE', 'https://api.example.com/delete/123', true);
+xhr.send(); // No body for most DELETE requests, though some APIs might accept one
+
+*/
+  </script>
+</html>

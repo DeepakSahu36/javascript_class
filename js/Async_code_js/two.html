@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SetInterval</title>
+</head>
+<body>
+
+  <h1>Chai aur javascript</h1>
+  <button id="start">Start</button>
+   <button id="stop">Stop</button>
+  
+</body>
+<script>
+
+  // setInterval(function(){
+  //   console.log('Hitesh')
+  // },2000)
+
+//   const repeat = function(hold){
+//     console.log(hold)
+//   }
+
+//  const clearme = setInterval(repeat,1000,'hii sir')
+
+//   //to stop repeatation
+
+//   document.getElementById('stop').addEventListener('click',function(e){
+//   clearInterval(clearme)
+//   },false)
+
+  // task 
+  
+  const printMe = function () {
+   console.log('Hitesh')
+  }
+
+  // printMe();
+
+  //to repeat with interval write async code
+  // setInterval(printMe,1000)
+  //but we have to do when the start is clicked
+   let interval;
+   document.getElementById('start').addEventListener('click', function(e){
+   // interval =  setInterval(printMe,1000)
+  //best practices
+
+    if (!interval){
+     interval =  setInterval(printMe,1000)                                                
+    }
+
+   },false)
+   
+  document.getElementById('stop').addEventListener('click', function(e){
+    clearInterval(interval)
+    //best practices
+    interval = null
+
+  },false)
+</script>
+</html>

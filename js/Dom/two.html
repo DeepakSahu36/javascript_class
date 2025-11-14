@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dom Relation</title>
+</head>
+<body style="background-color: black; color: white;"> 
+  <div class="parent">
+    <!-- hhjk -->
+    <div class="day">Monday</div>
+    <div class="day">Tuesday</div>
+    <div class="day">Wednesday</div>
+    <div class="day">Thursday</div>
+  </div>
+</body>
+
+<script>
+  //children
+  const parent = document.querySelector('.parent')
+  // console.log(parent);
+  // console.log(parent.children)
+  // console.log(parent.children[1].innerText)
+
+// for (let i = 0;i < parent.children.length; i++) {
+
+
+//  console.log(parent.children[i].innerText)
+  
+// }  
+
+//parent.children[1].style.color = 'orange'
+
+// firstElementChild
+
+// console.log(parent.firstElementChild) //<div class="day">Monday</div>
+// console.log(parent.lastElementChild) //<div class="day">Thursday</div>
+
+// ************** to move child -> parent ************
+ const dayOne = document.querySelector('.day')
+  //console.log(dayOne) //<div class="day">Monday</div>
+//parentElement
+// console.log(dayOne.parentElement)
+//nextElementSibling
+// console.log(dayOne.nextElementSibling)
+console.log(dayOne.previousElementSibling)
+
+//to get all child nodes of a node
+console.log('Nodes: ',parent.childNodes)
+
+</script>
+</html>

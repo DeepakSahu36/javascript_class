@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Document</title>
+</head>
+<body>
+
+  <form id="myForm">
+    Title : <input type="text" name="" id="titleText"/><br><br>
+    Body : <input type="text" name="" id="bodyText"/><br><br>
+    User Id : <input type="text" name="" id="userId"/><br><br>
+    <input type="submit" id="saveForm">
+  </form>
+
+
+  
+</body>
+
+
+<script>
+  /*
+
+  fetch("./readMe.txt").then(function(response){
+  return response.text()
+  }).then(function(result){
+   console.log(result)
+  })
+
+  */
+
+  // fetch("https://jsonplaceholder.typicode.com/users").then(function(response){
+  // return response.json()
+  // }).then(function(result){
+  //   console.log(result)
+  //  //console.log(result[0].email)
+
+  //  for (const key in result) {
+ 
+  //   document.write(`${result[key].name} <br>`)
+    
+  //  }
+  // }).catch(function(err){
+  //   console.log("ERROR: ",err)
+  // })
+
+
+// fetch('../JsonData/student_data.json')
+//       .then((response) => {
+//        return  response.json()
+//       })
+//       .then((data) => {
+//         console.log(data)
+//       }).catch(function(error){
+//         console.log(error)
+//       })
+
+//putting data into server
+
+// Example -1
+
+// fetch('https://jsonplaceholder.typicode.com/posts', {
+//   method: 'POST',
+//   body: JSON.stringify({
+//     title: 'miki',
+//     body: 'baaracd',
+//     userId: 34,
+//   }),
+//   headers: {
+//     'Content-type': 'application/json; charset=UTF-8',
+//   },
+// })
+//   .then((response) => response.json())
+//   .then((json) => console.log(json));
+
+//Example- 2
+
+/*
+
+const obj = {
+  name : "Tulasi Badatya",
+  age : 11,
+  village : "gahangu patana"
+};
+
+fetch("./../JsonData/student_data.json",{
+  method : "POST",
+  body : JSON.stringify(obj),
+  headers: {
+    "Content-type" : "application/json",
+  }
+})
+
+*/
+
+//Example -3
+
+// in realworld we do not get data from object we get data from usir input and mostly from form
+
+
+
+document.getElementById("saveForm").addEventListener("click",function(event){
+  event.preventDefault()
+
+//   const obj = {
+//   name : document.getElementById("titleText"),
+//   age :document.getElementById("bodyText") ,
+//   userId: document.getElementById("userId")
+// };
+
+//   fetch("./../JsonData/student_data.json",{
+//   method : "POST",
+//   body : JSON.stringify(obj),
+//   headers: {
+//     "Content-type" : "application/json",
+//   }
+// })
+
+// },true)
+
+
+// Using form data method
+
+  fetch("./../JsonData/student_data.json",{
+  method : "POST",
+  body : new FormData(document.getElementById("myForm")),
+  headers: {
+    "Content-type" : 'application/x-www-form-urlencoded',
+  }
+})
+
+},true)
+
+
+
+
+
+</script>
+</html>

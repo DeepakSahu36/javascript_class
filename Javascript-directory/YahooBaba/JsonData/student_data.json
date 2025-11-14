@@ -1,0 +1,15 @@
+[
+
+  {
+    "name" : "Deepak",
+    "age"  : "23",
+    "city" : "Surat"
+
+  },
+  {
+    "name" : "Srikant",
+    "age"  : "24",
+    "city" : "Bengaluru"
+
+  }
+]

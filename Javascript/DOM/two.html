@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    .mybody {
+      background-color: black;
+      color: white;
+    }
+  </style>
+  <title>DOM | Relations</title>
+</head>
+
+<body class="mybody">
+
+  <div class="parent">
+    <div class="day">Monday</div>
+    <div class="day">Tuesday</div>
+    <div class="day">Wednesday</div>
+    <div class="day">Thursday</div>
+  </div>
+
+ 
+</body>
+<script>
+  //select parent object and find its values
+  const parent = document.querySelector('.parent');
+  
+  // console.log(parent);
+  // console.log(parent.children);
+  
+
+  //applying classical loop in the children
+
+  //  for (let index = 0; index < parent.children.length; index++) {
+  //      console.log(parent.children[index].innerText)
+  //  }
+  
+//applying stylling
+parent.children[2].style.color ='orange';
+
+//some more property of parent
+
+// console.log(parent.firstElementChild);//to access first child element
+// console.log(parent.lastElementChild); //to access lat child elelment
+
+//child to parent access
+
+const dayOne = document.querySelector('.day')
+// console.log(day1)
+console.log(dayOne.parentElement)//parent
+console.log(dayOne.nextElementSibling)//child brother
+
+
+console.log("NODES: ",parent.childNodes);//gives all the nodes 
+
+/* js assumes enter as a node but only one time */
+
+</script>
+</html>

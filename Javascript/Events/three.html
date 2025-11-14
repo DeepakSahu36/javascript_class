@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Set Interval</title>
+</head>
+<body>
+
+  <h1>Chai aur Javascript</h1>
+  <button id="stop">Stop</button>
+  <button id="start">Start</button>
+
+</body>
+
+<script>
+
+  // setInterval(function(){
+  //   console.log("hitesh",Date.now())//priniting multiple times with 1s interval
+  // },1000)
+
+  //now passing reference in setInterval
+  //  const sayDate = function (){
+  //   console.log("hitesh",Date.now())
+  //  }
+
+
+  //  setInterval(sayDate,2000)
+
+  //we can also pass paramter
+
+  // const sayDate = function (str){   //holding argument in str
+  //   console.log(str,Date.now())
+  //  }
+
+
+  //  setInterval(sayDate,1500,'hii')
+
+
+//lets clear the setInterval but first we have to take it reference
+
+const sayDate = function (){
+    console.log("hitesh",Date.now())
+   }
+
+ //const intervalId =  setInterval(sayDate,2000)
+ //clearInterval(intervalId)
+
+ //assignment for start and clear set interval
+
+ let intervalId;
+
+ function startInterval(){
+  if(!intervalId)
+ {
+  intervalId = setInterval(function(){
+    console.log('hitesh',Date.now())
+  },1500)
+ }
+ }
+
+ function stopInterval()
+ {
+
+  clearInterval(intervalId)
+  intervalId = null;
+ }
+
+
+ document.getElementById('start').addEventListener('click',startInterval)
+ document.getElementById('stop').addEventListener('click',stopInterval)
+
+
+</script>
+</html>

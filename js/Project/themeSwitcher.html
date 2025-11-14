@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Theme Switcher</title>
+  <style>
+
+    *{
+  padding:0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.canvas{
+width: 500px;
+height: 200px;
+border: 1px solid black;
+border-radius: 30px;
+margin: auto;
+margin-top: 200px;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 20px;
+}
+
+span{
+  width: 70px;
+  height: 70px;
+  display: inline-block;
+
+  border-radius: 50%;
+  border: 1px solid ;
+ 
+}
+
+#grey{
+  background-color: grey;
+}
+
+#yellow{
+  background-color: yellow;
+}
+
+#pink{
+  background-color:pink;
+
+}#brown{
+  background-color:brown;
+}
+#purple{
+  background-color:purple;
+}
+
+
+  </style>
+</head>
+<body>
+
+    <div class="canvas">
+    <span class="button" id="grey"></span>
+    <span class="button" id="yellow"></span>
+    <span class="button" id="pink"></span>
+    <span class="button" id="brown"></span>
+    <span class="button" id="purple"></span>
+   </div>
+
+</body>
+<script>
+
+  const body = document.querySelector('body') 
+
+  const addbtn = document.createElement('span')
+       addbtn.className = 'button'
+       addbtn.id ='orange'
+       addbtn.style.backgroundColor = 'orange'
+
+ document.querySelector('.canvas').appendChild(addbtn)
+
+const button = document.querySelectorAll('.button')
+
+button.forEach(function(item){
+  item.addEventListener('click',function(event){
+    console.log(event)
+    console.log(event.target)
+    body.style.backgroundColor = `${item.id}`
+    
+  })
+})
+
+
+</script>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events in js</title>
+</head>
+<body style="background-color: rgb(11, 10, 10); color: white;">
+
+  <!-- <button onclick="console.log('button is clicked')">Click Me </button> Inline event handler -->
+
+   <!-- <div class="hl">
+     <button>Click Me</button>
+   </div>  -->
+
+   <button id="btn">Change color</button>
+  
+</body>
+
+<script>
+
+  //*****************Using Event handler***********
+
+  // document.querySelector("button").onclick = function(){
+  //   console.log("button is clicked through js")
+  // }
+
+
+  //*************) Using Event Listener **************
+
+//   document.querySelector("button").addEventListener('click',function(event){
+//  // console.log("Button clicked 1")
+
+//  console.log(event)
+//  console.log(event.type)
+//  console.log(event.target)
+//  console.log(event.target.tagName)
+//  console.log(event.target.parentNode)//.parentNode chaining is also available
+
+//   },false)
+
+  //  document.querySelector("button").addEventListener('click',function(event){
+  // console.log("Button clicked 2")
+  // },false)
+
+  //  document.querySelector("button").addEventListener('click',function(event){
+  // console.log("Button clicked 3")
+  // },false)
+
+// Summary -> only one event handler will be executed (last most priority)
+// -> all event listener will be executed
+
+
+/*************** removeEventListener() ***************/
+
+//  to remove an event from a element we should provide reference of eventhandler function
+
+function Change(){
+  document.body.style.backgroundColor = "yellow"
+
+}
+
+//to add event listener
+
+document.getElementById('btn').addEventListener('click',Change,false)
+
+// to remove event listener
+
+ document.getElementById('btn').removeEventListener('click',Change,false)
+
+
+
+
+
+</script>
+</html>

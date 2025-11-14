@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>keyBoardCheck</title>
+  <style>
+    #insert{
+      height: 300px;
+      width: 300px;
+      text-align: center;
+      margin:300px auto ;
+      color: white;
+      
+    }
+  </style>
+</head>
+
+<body style="background-color: black; color: white;">
+
+  <div id="insert">Press any key to watch magic</div>
+
+</body  >
+<script>
+  const insert = document.getElementById('insert')
+  window.addEventListener('keydown', function (e) {
+    insert.innerHTML = `<table border="2px solid white" >
+      <thead>
+         <tr>
+          <th>Key</th>   
+          <th>keyCode</th>
+          <th>Code</th>
+          </tr> 
+       </thead>
+      <tbody>
+        <tr>
+          <th>${e.key === ' '? 'space' : e.key}</th>   
+          <th>${e.keyCode}</th>
+          <th>${e.code}</th>
+          </tr>
+        </tbody>
+      </table>`;
+  }, false);
+</script>
+
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+
+  <button class="mango">Mango</button>
+  <br><br>
+  <button class="apple">Apple</button>
+
+  
+</body>
+<script>
+
+    const cart = {
+       items : [],
+       addItem : function (item){
+       this.items.push(item)
+       console.log(`${item} added to cart`)
+     },
+ 
+      showItem : function(){
+      console.log(`All items are : ${this.items.join(', ')}`)
+     }
+ 
+   };
+
+ document.querySelector('.mango').addEventListener('click',cart.addItem.bind(cart,'Mango 🥭'));
+ document.querySelector('.apple').addEventListener('click',cart.addItem.bind(cart,'Apple 🍎'));
+ console.log(cart.showItem())
+</script>
+</html>

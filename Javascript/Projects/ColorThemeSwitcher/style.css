@@ -1,0 +1,51 @@
+*{
+  padding:0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.canvas{
+width: 500px;
+height: 200px;
+border: 1px solid black;
+border-radius: 30px;
+margin: auto;
+margin-top: 200px;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 20px;
+}
+
+span{
+  width: 70px;
+  height: 70px;
+  display: inline-block;
+
+  border-radius: 50%;
+  border: 1px solid ;
+ 
+}
+
+#grey{
+  background-color: grey;
+}
+
+#yellow{
+  background-color: yellow;
+}
+
+#pink{
+  background-color:pink;
+
+}#brown{
+  background-color:brown;
+}
+#purple{
+  background-color:purple;
+}
+
+
+
+
+

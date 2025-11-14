@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unlimited change Background</title>
+</head>
+
+<body>
+  <h1>
+    click on start to change the Background color repeatedly and stop to repeatation
+  </h1>
+  <button id="start">Start</button>
+  <button id="stop">Stop</button>
+
+</body>
+<script>
+
+  // const changeColor = function () {
+  //   const hex = '0123456789ABCDEF'
+  //   let color = '#'
+
+  //   for (let index = 0; index < 6; index++) {
+
+  //     color += hex[Math.floor(Math.random() * 16)]
+        
+  //   }
+  //   return color;
+
+  // }
+
+
+  // modification
+
+  function giveColor(){
+
+  const color = Math.floor(Math.random() * 256)
+  
+   return color;
+
+  }
+
+
+  let interval;
+  document.getElementById('start').addEventListener('click', function (e) {
+    //best practise
+    if (!interval) {
+      interval = setInterval(function () {
+        // document.body.style.backgroundColor = changeColor();
+        //with rgb
+        document.body.style.backgroundColor = ` rgb(${giveColor()},${giveColor()},${giveColor()})`;
+        console.log(` rgb(${giveColor()},${giveColor()},${giveColor()})`)
+      }, 1000)
+    }
+  }, false)
+
+  document.getElementById('stop').addEventListener('click', function (e) {
+    clearInterval(interval)
+    //best practices
+    interval = null
+  }, false)
+  
+</script>
+
+</html>

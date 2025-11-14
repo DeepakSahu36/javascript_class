@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    .mybody {
+      background-color: black;
+      color: white;
+    }
+  </style>
+  <title>chai aur code </title>
+</head>
+<body class="mybody">
+  
+</body>
+<script>
+  //creating Element 
+  const div = document.createElement('div')
+  console.log(div)
+  //setting className and id
+ 
+  div.className= "main"//this also overwrites
+  //div.id = 'myId' //this also overwrites
+  //lets createb randomly
+  div.id =Math.round( Math.random() * 10 + 1)
+
+  // const myh1 = document.createElement('h1')
+  // console.log(myh1)
+
+  div.setAttribute('title',"generated title") //give in key value pair 'attribute','value'//this does not overwrites its dirctly adds 
+ div.style.backgroundColor = 'green'
+ div.style.padding = '10px'
+
+ /* now this div is in memory not in documet */
+ //to attach in document
+// div.innerText = 'Chai aur code'/* in this process its overrides original values that takes more time */
+
+//lets add directly
+
+const addText = document.createTextNode("Chai aur Code")
+//now add this with div
+
+div.appendChild(addText)//adding child
+
+//Now add thw whole element in document body
+
+document.body.appendChild(div)
+
+
+
+</script>
+</html>

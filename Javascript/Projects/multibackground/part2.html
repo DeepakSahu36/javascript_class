@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>multi background color part - 2</title>
+</head>
+
+<body>
+
+  <h1>Start should change the background color every seconds</h1>
+  <button id="start">Start</button>
+  <button id="stop">Stop</button>
+
+</body>
+<script>
+
+  //generate random color
+
+  function randomColor() {
+    const hex = '0123456789ABCDEF'
+    let color = '#'
+
+    for (index = 0; index < 6; index++) {
+      color += hex[Math.floor(Math.random() * 16)]
+    }
+
+    return color
+
+  }
+
+  const changeBgColor = function () {
+
+    document.body.style.backgroundColor = randomColor();
+
+  }
+
+  let intervalId;
+
+  const startInterval = function () {
+
+    if (!intervalId) {//this confirms intervalInd is exist or not
+
+      intervalId = setInterval(changeBgColor, 1000)
+    }
+
+  }
+
+  const stopInterval = function () {
+
+    clearInterval(intervalId);
+
+    intervalId = null;
+
+  }
+
+  document.getElementById('start').addEventListener('click', startInterval)
+  document.getElementById('stop').addEventListener('click', stopInterval)
+
+
+</script>
+
+</html>

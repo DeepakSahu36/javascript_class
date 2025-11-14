@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Api request</title>
+</head>
+
+<body style="background-color: rgb(56, 55, 55); color: white;">
+
+
+
+</body>
+<script>
+
+  // old method xml http request based on ajax programming
+
+  const requestUrl = 'https://api.github.com/user/hiteshchoudhary'
+  const xhr = new XMLHttpRequest()
+  xhr.open('GET', requestUrl)
+
+  // console.log(xhr.readyState)                          
+
+  xhr.onreadystatechange = function () {
+    console.log(xhr.readyState)
+
+    if (xhr.readyState === 4) {
+
+      const data = JSON.parse(this.responseText)  // responseText is an userdefined property
+      console.log(typeof data)                   //  object
+      console.log(data.followers)
+
+    }
+  }
+
+  xhr.send() //to send request
+
+
+</script>
+
+</html>

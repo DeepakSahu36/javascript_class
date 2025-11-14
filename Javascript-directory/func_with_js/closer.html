@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+      <button id="org">Orange</button>
+  <button id="gr">Green</button>
+</body>
+
+ <script>
+
+  function outer(){
+    let name = "hitesh"
+    function inner(){
+      console.log(name)
+    }
+    inner();
+  }
+  outer(); 
+
+  /*
+  local scope -> inner scope of n function
+  lexical scope -> outer scope of an function
+  */
+
+
+</script>
+
+<script>
+  
+//  document.getElementById('#org').onclick = function(){
+//   document.body.style.backgroundColor = "orange"
+//  }
+
+//   document.getElementById('#gr').onclick = function(){
+//   document.body.style.backgroundColor = "green"
+//  }
+
+ function clickHandler(color){
+   // document.body.style.backgroundColor = `${color}`
+
+   return function(){
+    document.body.style.backgroundColor = color
+   }
+
+ }
+
+ document.getElementById('org').onclick = clickHandler("orange")
+ document.getElementById('gr').onclick = clickHandler("green") 
+
+
+// function one() {
+//   for (let i = 1; i <= 5; i++) {
+//     setTimeout(function(){
+//       console.log(i)
+//     },i * 2000)
+//   }
+// }
+
+// one()
+
+</script>
+</html>

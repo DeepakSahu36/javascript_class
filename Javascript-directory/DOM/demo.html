@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+ 
+    div{
+      width: 100px;
+      height: 100px;
+      border: 2px solid rgb(243, 238, 238);
+      border-radius: 20px;
+      margin: 20% auto;
+      background-color: black;
+      box-shadow: 0px 10px 30px white;
+    } 
+
+  </style>
+</head>
+<body>
+  <div></div> 
+</body>
+<script>
+
+  let body = document.querySelector('body')
+
+let button = document.querySelector('div')
+
+// console.log(button)
+
+button.addEventListener("click",function(event){
+ console.log(event.target)
+      body.style.backgroundColor="black" 
+})
+
+button.addEventListener("dblclick",function(event){
+ console.log(event.target)
+      body.style.backgroundColor="white" 
+})
+
+
+
+</script>
+</html>

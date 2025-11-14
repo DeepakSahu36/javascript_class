@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unlimited Color Changer</title>
+</head>
+<body>
+
+  <h1>Change Color uinlimited</h1>
+  <button id="start">Start</button>
+  <button id="stop">Stop</button>
+
+</body>
+
+<script>
+
+let body = document.querySelector('body')
+
+function giveColor(){
+ let colorString = "0123456789ABCDEF"
+let color = "#"
+
+  for(let i=0; i<6; i++){
+   let random = parseInt(Math.random() * 16 )
+
+   color += colorString[random]
+   console.log(color)
+  }
+
+  console.log(color)
+  return color;
+}
+let intervalHolder;
+ document.getElementById('start').addEventListener('click',function(e){
+    if(!intervalHolder){
+       intervalHolder =   setInterval(function(){
+        body.style.backgroundColor = giveColor()
+        
+    },1000)
+    }
+ },false)
+
+ document.getElementById('stop').addEventListener('click',function(e){
+     clearInterval(intervalHolder)
+     intervalHolder = null
+ },false)
+
+
+</script>
+</html>

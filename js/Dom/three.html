@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>chai aur code</title>
+</head>
+<body style="background-color: black; color: white;">
+  
+</body>
+<script>
+  //lets create a node 
+ const div =  document.createElement('div')
+
+ div.className = 'main'
+ div.id = Math.round(Math.random()*10 + 1)
+ div.setAttribute('title','generated title')
+ div.setAttribute('style','color:pink')//both are same
+ div.style.backgroundColor = 'green'
+ div.style.padding = '12px'
+ div.classList.add('cl1','cl2')
+ //div.innerText = 'chai aur code'
+ //we can also do
+ const addText = document.createTextNode('chai code')
+ div.appendChild(addText)
+
+
+ //lets attach on document body
+ document.body.appendChild(div)
+
+ //remove attribute
+ //div.removeAttribute('attribute_name')
+
+ //remove child
+// div.removeChild(addText)
+//document.body.removeChild(div)
+
+ //replace child
+
+ const head1 = document.createElement('h1')
+ head1.innerText = ' i am heading'
+ head1.style.backgroundColor = 'pink'
+ head1.style.color = 'black'
+ head1.style.padding = '10px'
+
+ //document.body.appendChild(head1)
+
+ document.body.replaceChild(head1,div)
+
+
+</script>
+</html>

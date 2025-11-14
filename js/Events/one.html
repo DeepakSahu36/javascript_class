@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events one</title>
+</head>
+<body style="background-color: rgb(79, 76, 76); color: white;">
+
+    <h2>Amazing Image</h2>
+
+  <div>
+    <ul id="images">
+    <li><img src="bg.jpg" width="200px"  id="photoshop" alt="photoshop">Photoshop</li>
+    <li><img src="bg.jpg" width="200px" id="japan" alt="">japan</li>
+    <li><img src="bg.jpg" width="200px" id="river" alt="">river</li>
+    <li><img src="bg.jpg" width="200px" id="owl" alt=""  >owl</li>
+    <li><img src="bg.jpg" width="200px" id="player" alt="">player</li>
+    <li><a href="https://google.com" id="google" style="color: orange;">Google</a></li>
+    </ul>
+  </div>
+  
+</body>
+  <script>
+
+    //old ways 
+    /*
+    attachEvent() -> internet explorer
+   jquery - .on
+
+   */
+
+    // first way to add event -> onclick="alert('owl')" (inject in html)
+   // second way 
+   /*
+   document.getElementById('owl').onclick = function(){
+    alert('owl clicked')
+   }
+
+   */
+
+   // third and best way
+   /*
+   document.getElementById('owl').addEventListener('click', function(e){  // e -> event Object
+    alert('owl clicked again')
+   },false)
+//false is by default
+   */
+
+      // type, timestamp, preventDefault
+   // target, toElement, srcElement, currenttarget
+   // clientX, clientY, screenX, screenY
+   // altkey, ctrlkey, shiftkey, keycode
+
+   
+      //**** Event Propogation ****
+   //2 context -> event bubbling(default) , event capturing
+
+  //  ->img->li->ul(Event bubbling )
+  //  document.getElementById('images').addEventListener('click', function(e){
+  //     console.log('click inside the ul')
+  //  },false)
+
+  //   document.getElementById('owl').addEventListener('click', function(e){
+  //     e.stopPropagation();//to stop bubbling
+  //     console.log('owl clicked')
+  //  },false)
+
+  /********** ul->li->img(Event capturing)  ********/
+
+  // document.getElementById('images').addEventListener('click', function(e){
+  //   e.stopPropagation()//to stop event capturing
+  //     console.log('click inside the ul')
+  //  },true)
+
+  //   document.getElementById('owl').addEventListener('click', function(e){
+  //     console.log('owl clicked')
+  //  },true)
+
+
+// prevetDefault() -> used to stop default behaviour of an element
+
+// const link = document.getElementById('google')
+// link.addEventListener('click', function(e){
+//   e.preventDefault()
+//   console.log('link clicked')
+//   },false)
+
+//Project - 1(click and remove)//small project
+
+const ul = document.getElementById('images')
+  ul.addEventListener('click',function(e){
+    console.log(e);
+    console.log(e.target)
+    console.log(e.target.parentNode)
+    console.log(e.target.tagName)
+ //to remove lets store
+
+
+   
+   // const removeIt = e.target
+    if (e.target.tagName === 'IMG'){
+      console.log(e.target.id)
+       const removeIt = e.target.parentNode
+       removeIt.remove()
+    }
+   
+  },false)
+
+  </script>
+</html>
+

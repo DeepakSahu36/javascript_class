@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>keyboard magic</title>
+  <style>
+   html,body{
+       width: 100vw;
+      height: 100vh;
+      background-color: black;
+      color: white;
+      text-align: center;
+    }
+    #insert{
+      height: 200px;
+      width :300px;
+      text-align: center;
+      margin:5% auto;
+      /* border: 2px solid white; */
+    }
+  </style>
+</head>
+<body>
+
+
+   <h1>Press any key and see the magic</h1>
+<div id="insert"></div>
+  
+</body>
+<script>
+  window.addEventListener("keydown",(e)=>{
+  let add = document.getElementById('insert')
+   add.innerHTML = `
+   
+  <table border="7px solid white" heigt="100%" width="100%">
+    <tr>
+      <th>Key</th>
+      <th>keyCode</th>
+      <th>Code</th>
+      <tr>
+        <td>${e.key === " "?"space":e.key}</td>
+        <td>${e.keyCode}</td>
+        <td>${e.code}</td>
+      </tr>
+    </tr>
+  </table>
+   
+   `
+
+  },false)
+</script>
+</html>
